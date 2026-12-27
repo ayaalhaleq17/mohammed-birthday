@@ -85,14 +85,22 @@ button:focus-visible,a:focus-visible,[contenteditable]:focus-visible{outline:2px
 .card-gift:before{content:"";position:absolute;left:-4px;right:-4px;top:-7px;height:12px;background:#314967;border:1px solid #a98b56}
 .card-gift:after{content:"";position:absolute;left:26px;top:-21px;width:25px;height:18px;border:5px solid #b99a63;border-radius:90% 90% 10% 90%;transform:rotate(22deg)}
 .seal{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;background:radial-gradient(circle at 30% 25%,#d9b878,#96703b);color:#fff4dc;border:1px solid #8b683c;box-shadow:0 3px 8px #17243a20;font:18px 'Playfair Display'}
-.modal{position:fixed;inset:0;background:rgba(7,13,23,.78);z-index:50;display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(8px)}
+.modal{position:fixed;inset:0;background:rgba(7,13,23,.78);z-index:50;display:none;align-items:flex-start;justify-content:center;padding:12px 12px calc(20px + env(safe-area-inset-bottom));backdrop-filter:blur(8px);overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y}
 .modal.show{display:flex}
-.letter-paper{width:min(540px,100%);max-height:calc(100dvh - 28px);overflow-y:auto;padding:34px 30px 28px;background:#fbf8f0;border:1px solid #c7ae7b;box-shadow:0 28px 90px #0007;position:relative;text-align:center;-webkit-overflow-scrolling:touch}
+.letter-paper{width:min(540px,100%);flex:0 0 auto;max-height:none;overflow:visible;margin:auto;padding:28px 22px 24px;background:#fbf8f0;border:1px solid #c7ae7b;box-shadow:0 28px 90px #0007;position:relative;text-align:center}
 .letter-paper:before{content:"";position:absolute;inset:8px;border:1px solid #e0d3b8;pointer-events:none}
 .letter-paper>*{position:relative}
 .letter-title{font:600 29px 'Playfair Display';color:var(--navy);margin:10px 0 20px}
-.letter-body{width:100%;min-height:145px;max-height:min(44vh,360px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:18px;border:1px solid #ded4c0;background:#fffdf8;color:#414b59;font:15px/1.9 'DM Sans';text-align:left;white-space:pre-wrap;outline:none}
+.letter-body{width:100%;min-height:145px;max-height:none;overflow:visible;padding:18px;border:1px solid #ded4c0;background:#fffdf8;color:#414b59;font:15px/1.9 'DM Sans';text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;outline:none;touch-action:pan-y}
 .letter-actions{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+@media(max-width:600px){
+ .modal{padding:10px 10px calc(16px + env(safe-area-inset-bottom));}
+ .letter-paper{width:100%;margin:0 auto;padding:25px 17px 22px;}
+ .letter-title{font-size:25px;line-height:1.35;}
+ .letter-body{font-size:15px;line-height:1.85;padding:15px;}
+ .letter-actions{padding-bottom:4px;}
+}
+
 .letter-hint{font-size:10px;color:#8b8170;margin-top:13px}
 .final-frame{overflow:hidden}
 .final-frame:before{z-index:0}
@@ -432,7 +440,7 @@ function toggleLanguage(){
 function openLetter(i){
  currentLetter=i;
  renderLetter();
- document.getElementById('letterModal').classList.add('show');
+ const modal=document.getElementById('letterModal');modal.scrollTop=0;modal.classList.add('show');
 }
 function renderLetter(){
  document.getElementById('letterTitle').textContent=translations[language].modalTitles[currentLetter];
