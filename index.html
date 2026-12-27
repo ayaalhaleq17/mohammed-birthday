@@ -269,10 +269,8 @@ button:focus-visible,a:focus-visible,[contenteditable]:focus-visible{outline:2px
  <div class="letter-paper">
   <div class="seal">M</div>
   <h2 class="letter-title" id="letterTitle"></h2>
-  <div class="letter-body" id="letterBody" contenteditable="true" spellcheck="true"></div>
-  <div class="letter-hint" data-i18n="editHint">You can personalize this note. Your changes are saved on this device.</div>
+  <div class="letter-body" id="letterBody" spellcheck="false"></div>
   <div class="letter-actions">
-   <button class="primary" id="saveLetter" onclick="saveLetter()" data-i18n="saveNote">Save note</button>
    <button class="secondary" onclick="closeLetter()" data-i18n="closeNote">Close</button>
   </div>
  </div>
@@ -290,11 +288,55 @@ const translations={
   editHint:"You can personalize this note. Your changes are saved on this device.",saveNote:"Save note",closeNote:"Close",playMusic:"Play music",pauseMusic:"Pause music",musicUnavailable:"Audio is not supported in this browser.",
   modalTitles:["A note for today","When the day feels heavy","When you miss me","When you need a push","One more little surprise"],
   notes:[
-   "Happy birthday, my love. I hope this new year brings you peace, beautiful surprises, and the courage to chase everything you dream of. You deserve a life that feels as wonderful as you make mine feel.",
-   "If today is difficult, please remember that a hard moment is not a hard life. Take your time, breathe, and be gentle with yourself. I am on your side, even on the days when you cannot see your own light.",
-   "If you miss me, imagine me holding your hand and reminding you that distance never changes what you mean to me. I wish I could be beside you right now. Until then, keep a little piece of my heart with you.",
-   "You are stronger, smarter, and more capable than you sometimes believe. Keep showing up for yourself. I am proud of the person you are becoming, and I will always be cheering for you.",
-   "A little song, chosen for you. I hope it becomes one of those melodies that makes you smile whenever it finds you."
+   `H A P P Y   B I R T H D A Y   M Y  LOVE 🎂
+
+Happy birthday, my love. Every year, you are my love, my support, my soul, and my eyes. You are the one who fills my thoughts and steals me away from everything else. Every year, you remain settled in my heart like a little child. Every year, may we stay together, and may my love for you keep growing.
+
+From the bottom of my heart, I wish you years filled with goodness and happiness, and one success after another. I hope this year becomes one of the most beautiful years of your life, a year that makes up for everything, and that we get to celebrate your success and throw you the most beautiful party in the world.
+May this year be good to you. May you grow stronger in mind, health, and body.
+I hope I get to see you become a successful engineer, achieving all your dreams and reaching the highest places.
+
+Words cannot describe you or what I feel for you. I love you so much.
+From the first day I saw you until today, I have loved you more and more.
+My love for you grows every single day.
+Every day, I feel proud that I chose well, that I found my happiness in life.
+With every situation, you show me how aware you are, how unique your thoughts and mindset are compared with the negativity around us.
+I am proud of you because you have a mind like that.
+
+I love you and everything about you: your eyes, your hair, your taste, your tenderness, and the way you worry about me.
+Do you know when I felt certain I was with the right person? When you told me how you treat your mother and sister. You showed me how much goodness you carry and how much love you have to give.
+
+My one request is that you take care of yourself and your health.
+Stay my favourite hero, the one I see something special in, and do not return to the things that harm your health.
+Keep going on your path and reach the successes you dream of, because there is a hero inside you who has so much strength and patience, and you deserve the most beautiful things.
+
+I love you so much.
+May God keep you safe for me.
+I am proud of us, growing together and facing every circumstance life brings. I will be your support, hand in hand, beside you in the hard times before the easy ones. And you are beside me, giving me strength and optimism.
+May you remain in all my years, and may I celebrate you on every beautiful day, just like you.
+Every year, my soulmate, the one I cannot do without. ❤️`,
+   `I know not every day is beautiful. Sometimes a person gets tired from carrying so much, until even speaking feels difficult. But I want you to know that you do not have to be okay all the time, and you do not have to pretend to be strong when you are tired inside. Take your time, allow yourself to feel sad and rest, but do not forget that no matter how heavy this period feels, it will not last forever. Beautiful days are still waiting for you, along with lovely things you have not experienced and laughter you have not heard yet. Do not be hard on yourself. You deserve peace of mind and happiness, and you deserve to be okay, not only in front of people, but also when you are alone with yourself.
+And I want you to reach that place.
+I love you. When you are sad, I feel sad too. I never want you to be upset. May God keep all sadness, sorrow, and everything painful far away from you.`,
+   `At the very moment you miss me, I miss you too. I miss you every single day.
+Missing someone is the hardest feeling, and I am not here to make that feeling harder for you.
+I know you miss me, but maybe one day we will get tired of each other.
+Do not let missing me make you feel weak. Let it make you stronger and give you the passion to keep going on our path.
+And never forget that I love you, you crazy boy. 🫰🏻`,
+   `Maybe you got tired today, yesterday, the day before, or perhaps you have been tired since the very first day you began this journey. The road is difficult, but you are a hero who can conquer the world and rise again.
+Every beautiful ending comes after a tiring road.
+You are the one holding your own hand and guiding yourself toward your dream. Do not let your path decide where it takes you; you are the one who defines it.
+You are a role model to others.
+Remember how happy we will be for you.
+God never lets anyone's hard work go to waste.
+Give it your all during this period; we are near the finish line.
+And never forget that I am proud of you.
+I am truly so happy for you this year.
+I can see how hard you are fighting. You are a role model to me and to others.
+I cannot wait to see the happiness on your face.
+May God give you until you are content.
+You can do it. 🤍`,
+   `Your extra gift is waiting on the last page. Follow the little song link there, and let it play for you.`
   ]
  },
  ar:{
@@ -307,16 +349,59 @@ const translations={
   editHint:"يمكنك تعديل هذه الرسالة وحفظ تغييراتك على هذا الجهاز.",saveNote:"احفظ الرسالة",closeNote:"إغلاق",playMusic:"شغّل الموسيقى",pauseMusic:"أوقف الموسيقى مؤقتاً",musicUnavailable:"المتصفح لا يدعم تشغيل الصوت.",
   modalTitles:["رسالة لهذا اليوم","عندما يثقل عليك اليوم","عندما تشتاق إليّ","عندما تحتاج دفعة","مفاجأة صغيرة أخرى"],
   notes:[
-   "عيد ميلاد سعيد يا حبيبي. أتمنى أن تحمل لك سنتك الجديدة راحة البال، ومفاجآت جميلة، وشجاعة لملاحقة كل أحلامك. أنت تستحق حياة جميلة بقدر الجمال الذي تضيفه إلى حياتي.",
-   "إذا كان يومك صعباً، تذكّر أن اللحظة الصعبة لا تعني أن حياتك صعبة. خذ وقتك، تنفّس، وكن لطيفاً مع نفسك. أنا في صفّك دائماً، حتى في الأيام التي لا ترى فيها نورك بنفسك.",
-   "إذا اشتقت إليّ، تخيّلني أمسك يدك وأذكّرك أن المسافة لا تغيّر مكانتك في قلبي. أتمنى لو كنت بجانبك الآن. وإلى أن يحدث ذلك، احتفظ بقطعة صغيرة من قلبي معك.",
-   "أنت أقوى وأذكى وأكثر قدرة مما تظن أحياناً. استمر في المحاولة من أجل نفسك. أنا فخورة بالشخص الذي تصبحه، وسأبقى دائماً أشجعك.",
-   "أغنية صغيرة اخترتها لك. أتمنى أن تصبح من الألحان التي تجعلك تبتسم كلما سمعتها."
+   `H A P P Y   B I R T H D A Y   M Y  LOVE 🎂
+كل عام وانت بخير كل عام وانت حبيبي وسندي وروحي وعيوني 
+ويلي ماخد تفكيري ويلي سارقني من الكل كل عام وانت متربع بقلبي زي الطفل الصغير كل عام واحنا مع بعض وكل عام حبك يزيد بقلبي 
+
+بتمنالك من كل قلبي سنينك كلها تكون خير وفرح ومن نجاح ل نجاح يارب هاي السنه تكون من احلى سنينك وتكون سنة العوض الك ونفرح بنجاحك ونعملك احلى حفله بالعالم 
+ان شاء الله السنه هاي تكون خير عليك تكون اقوى فكريا وصحيا وجسديا  
+يارب عقبال ما اشوفك مهندس ناجح واصل لكل احلامك وباعلى المراتب
+
+الكلمات ما بتوصفك ما بتوصف شعوري الك بحبك كتير انا  
+من اول يوم شفتك فيه لحد اليوم وانا بحبك اكتر واكتر 
+وكل يوم حبك بزيد 
+وكل يوم قاعده اكون فخوره بحالي اني اخترت صح قدرت الاقي سعادتي بالحياه 
+بكل موقف عم تثبتلي قديه انت واعي قديه تفكيرك وعقليتك ما بشبه مجتمعنا السيء
+بتفاخر فيك لانك عندك هيك عقل
+
+بحبك وبحب كل اشي فيك وبخصك من عيونك لشعرك لزوقك لحنيتك وخوفك علي 
+بتعرف متى اتطمنت اني مع الشخص الصح ؟ لما حكيتلي عن تعاملك مع امك واختك فرجيتني قديه فيك خير وعندك حب قادر تعطيه للكل
+
+طلبي الك انك تدير بالك عحالك وصحتك 
+خليك بطلي المفضل يلي بشوف فيه اشي مميز وما ترجع للاشياء يلي بتضر صحتك 
+استمر بطريقك واوصل لنجاحات بحياتك لانه جواتك في بطل تحمل وصبر وبستاهل احلى الاشياء
+
+بحبك كتير 
+الله يخليلي ياك 
+فخوره فينا انه قاعدين نكبر ونواجه كل ظروف الحياه مع بعض انا معك سندك ايدي بايدك رح اكون معك بالمره قبل الحلوه وانت معي بتقويني وبتعطيني تفاؤل 
+يارب تضل بكل سنيني واحتفل فيك بكل الايام الحلوه زيك وكل 
+عام وانت توام روحي يلي ما بستغني عنه❤️`,
+   `بعرف إنه مش كل الأيام بتكون حلوة، وإنه أحيانًا الواحد بتعب من كثر ما بتحمّل، وبصير حتى الكلام صعب عليه. بس بدي إياك تعرف إنه مش لازم تكون بخير طول الوقت، ومش لازم تتظاهر بالقوة وإنت من جواك تعبان. خذ وقتك، واسمح لحالك تزعل وترتاح، بس لا تنسى إن هاي الفترة مهما كانت ثقيلة مش رح تضل للأبد. لسا في أيام حلوة بتستناك، وأشياء حلوة ما عشتها، وضحكات لسه ما سمعتها. لا تقسى على حالك، إنت بتستاهل راحة البال والفرح، وبتستاهل إنك تكون بخير، مش بس قدام الناس، حتى بينك وبين حالك 
+وبدي توصل للمرحله هاي  
+بحبك انا زعلك من زعلي وما بحب تكون زعلان والله يبعد عنك كل الزعل والحزن وكل اشي يارب`,
+   `بنفس اللحظه يلي انت مشتاقلي فيها انا برضه مشتاقه فيها انا كل يوم مشتاقتلك 
+شعور الشوق اصعب شعور انا هون مو عشان اصعب عليك هاد الشعور 
+بعرف اشتقتلي بس ممكن رح يجي يوم نزهق من بعض 
+لا تخلي الشوق يخليك ضعيف عمره ما يضعفك بالعكس خليه يعطيك قوه وشغف لنكمل بطريقنا ولا تنسى اني بحبك يا مجنوونن🫰🏻`,
+   `تعبت اليوم يمكن تعبت مبارح واوله ويمكن تعبت من اول يوم بلشت فيه الطريق صعب بس انت بطل قادر تكتسح الدنيا وترجع من جديد 
+بس كل نهايه حلوه بدها طريق متعب 
+انت يلي ماسك ايد حالك وقاعد تمشي حالك لحلمك لا تترك طريقك يمشي زي ما هو بده انت بتحدده 
+انت قدوه لغيرك 
+تذكر فرحتنا فيك كيف رح تكون 
+ربنا ما بضيع تعب حدا 
+اتعب هاي الفتره احنا بالنهايات 
+ولا تنسى اني انا فخوره فيك 
+عنجد مبسوطه عليك هاي السنه وكتير 
+شايفه قديه عم بتحارب انت قدوه ل الي وقدوه لغيري 
+بستنى اشوف الفرحه على وجهك 
+يارب الله يعطيك ليرضيك 
+انت تستطيع 🤍`,
+   `هديتك الإضافية بانتظارك في الصفحة الأخيرة. افتح رابط الأغنية هناك ودعها تُهدى إليك.`
   ]
  }
 };
 let language='en',currentLetter=-1;
-const savedNotes=JSON.parse(localStorage.getItem('mohammedBirthdayNotes')||'{}');
+
 function goTo(n){
  document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
  document.getElementById('page'+n).classList.add('active');
@@ -345,25 +430,13 @@ function toggleLanguage(){
  if(currentLetter>=0)renderLetter();
 }
 function openLetter(i){
- currentLetter=i;renderLetter();
- if(i===4){
-  document.getElementById('letterBody').innerHTML=language==='en'
-   ? 'Your extra gift is waiting on the last page. Follow the little song link there, and let it play for you.'
-   : 'هديتك الإضافية بانتظارك في الصفحة الأخيرة. افتح رابط الأغنية هناك ودعها تُهدى إليك.';
- } else {
-  document.getElementById('letterBody').textContent=savedNotes[i]||translations[language].notes[i];
- }
+ currentLetter=i;
+ renderLetter();
  document.getElementById('letterModal').classList.add('show');
 }
 function renderLetter(){
  document.getElementById('letterTitle').textContent=translations[language].modalTitles[currentLetter];
- document.getElementById('letterBody').textContent=savedNotes[currentLetter]||translations[language].notes[currentLetter];
-}
-function saveLetter(){
- if(currentLetter<0)return;
- savedNotes[currentLetter]=document.getElementById('letterBody').innerText.trim();
- localStorage.setItem('mohammedBirthdayNotes',JSON.stringify(savedNotes));
- closeLetter();
+ document.getElementById('letterBody').textContent=translations[language].notes[currentLetter];
 }
 function closeLetter(){document.getElementById('letterModal').classList.remove('show');currentLetter=-1}
 document.getElementById('letterModal').addEventListener('click',e=>{if(e.target.id==='letterModal')closeLetter()});
