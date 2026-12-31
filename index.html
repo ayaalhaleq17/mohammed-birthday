@@ -87,11 +87,11 @@ button:focus-visible,a:focus-visible,[contenteditable]:focus-visible{outline:2px
 .seal{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;background:radial-gradient(circle at 30% 25%,#d9b878,#96703b);color:#fff4dc;border:1px solid #8b683c;box-shadow:0 3px 8px #17243a20;font:18px 'Playfair Display'}
 .modal{position:fixed;inset:0;background:rgba(7,13,23,.78);z-index:50;display:none;align-items:flex-start;justify-content:center;padding:12px 12px calc(20px + env(safe-area-inset-bottom));backdrop-filter:blur(8px);overflow-x:hidden;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y}
 .modal.show{display:flex}
-.letter-paper{width:min(540px,100%);flex:0 0 auto;max-height:none;overflow:visible;margin:auto;padding:28px 22px 24px;background:#fbf8f0;border:1px solid #c7ae7b;box-shadow:0 28px 90px #0007;position:relative;text-align:center}
+.letter-paper{width:min(540px,100%);flex:0 1 auto;max-height:calc(100dvh - 24px);overflow:hidden;margin:auto;padding:28px 22px 24px;background:#fbf8f0;border:1px solid #c7ae7b;box-shadow:0 28px 90px #0007;position:relative;text-align:center;display:flex;flex-direction:column}
 .letter-paper:before{content:"";position:absolute;inset:8px;border:1px solid #e0d3b8;pointer-events:none}
 .letter-paper>*{position:relative}
 .letter-title{font:600 29px 'Playfair Display';color:var(--navy);margin:10px 0 20px}
-.letter-body{width:100%;min-height:145px;max-height:none;overflow:visible;padding:18px;border:1px solid #ded4c0;background:#fffdf8;color:#414b59;font:15px/1.9 'DM Sans';text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;outline:none;touch-action:pan-y}
+.letter-body{width:100%;min-height:0;max-height:none;flex:1 1 auto;overflow-x:hidden;overflow-y:auto;padding:18px;border:1px solid #ded4c0;background:#fffdf8;color:#414b59;font:15px/1.9 'DM Sans';text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;outline:none;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 .letter-actions{display:flex;gap:10px;justify-content:center;margin-top:18px;flex-wrap:wrap}
 @media(max-width:600px){
  .modal{padding:10px 10px calc(16px + env(safe-area-inset-bottom));}
@@ -128,7 +128,7 @@ button:focus-visible,a:focus-visible,[contenteditable]:focus-visible{outline:2px
  .screen{padding:88px 13px 35px}.frame{padding:40px 22px}.frame:before{inset:7px}.frame:after{inset:12px}
  .title{font-size:clamp(36px,10vw,55px)}.copy{font-size:14px}
  .gift-grid{gap:9px}.gift-card{min-height:142px;padding:16px 8px}.gift-card-label{font-size:10px;letter-spacing:.5px}
- .letter-paper{max-height:calc(100dvh - 24px);padding:24px 16px 20px}.letter-body{max-height:42vh;padding:14px;font-size:14px;line-height:1.85}.final-hearts{height:95px}
+ .letter-paper{width:100%;max-height:calc(100dvh - 24px);padding:24px 16px 20px}.letter-body{min-height:0;max-height:none;flex:1 1 auto;overflow-y:auto;padding:14px;font-size:14px;line-height:1.85;touch-action:pan-y;-webkit-overflow-scrolling:touch}.final-hearts{height:95px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
